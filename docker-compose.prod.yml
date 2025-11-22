@@ -1,0 +1,26 @@
+version: "3.8"
+services:
+  backend:
+    image: yourdockerhubuser/backend:latest
+    restart: always
+    env_file:
+      - ./backend/.env.production
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+
+  frontend:
+    image: yourdockerhubuser/frontend:latest
+    restart: always
+    ports:
+      - "80:80"
+
+  mongo:
+    image: mongo:6
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+
+volumes:
+  mongo_data:
